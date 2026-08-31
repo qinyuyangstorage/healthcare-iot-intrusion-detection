@@ -1,6 +1,6 @@
 # Edge-Aware Intrusion Detection for Healthcare IoT
 
-An evidence-bounded implementation of the core pipeline described in the 2025 IEEE CCET paper *Edge-Aware Intrusion Detection in Distributed Healthcare IoT via PCA and Feature Engineering*.
+An evidence-bounded implementation of the core pipeline described in the 2025 IEEE CCET paper *Edge-Aware Intrusion Detection in Distributed Healthcare IoT via PCA and Feature Engineering*. Yuyang Qin is the paper's second author.
 
 ## Reproduced architecture
 
@@ -36,12 +36,23 @@ iot-ids-train --input data/combined.csv --epochs 200
 
 The pipeline drops `class` and `ip.proto` when present. Categorical mappings, correlation filtering, scaling, and PCA are fitted only on the training split to prevent evaluation leakage.
 
+The committed synthetic result can be regenerated with:
+
+```bash
+iot-ids-train --synthetic-rows 1600 --epochs 60 \
+  --seed 42 --output results/synthetic_demo_metrics.json
+```
+
 ## Verification scope
 
-- Tests verify the exact six-dimensional nonlinear transform reported in the paper.
+- Tests verify the six-dimensional nonlinear transform, train-only preprocessing, handling of unseen categories, and an end-to-end training smoke run.
 - Synthetic results demonstrate that the implementation runs end to end; they are not clinical or publication results.
 - No patient data, network captures, IEEE PDF, credentials, or restricted dataset files are included.
 
 ## Paper reference
 
 Z. Zhang, Y. Qin, and B. V. D. Kumar, “Edge-Aware Intrusion Detection in Distributed Healthcare IoT via PCA and Feature Engineering,” 2025 IEEE 8th International Conference on Computer and Communication Engineering Technology (CCET), DOI: `10.1109/CCET66260.2025.11199427`.
+
+## License
+
+The code is released under the MIT License. The IEEE paper and IoT-ICU dataset are not included and remain governed by their respective terms.

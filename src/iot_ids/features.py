@@ -58,7 +58,8 @@ class PaperFeaturePipeline:
         x, y = self._split(frame)
         for column in self.categorical_columns_:
             mapping = self.frequency_maps_[column]
-            x[column] = x[column].map(mapping).fillna(0.0)
+            values = x[column] if column in x else pd.Series(pd.NA, index=x.index)
+            x[column] = values.map(mapping).fillna(0.0)
         x = x.reindex(columns=self.retained_columns_, fill_value=0.0)
         x = x.apply(pd.to_numeric, errors="coerce").fillna(0.0)
         scaled = self.scaler_.transform(x.to_numpy(dtype=np.float64))
